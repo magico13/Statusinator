@@ -5,6 +5,20 @@ API. It watches Actions, Pull Requests, and Git Operations by default, checks
 every 60 seconds, and notifies you when a monitored component changes state or
 recovers.
 
+## Screenshots
+
+The tray tooltip shows the overall status of the selected GitHub components:
+
+![Statusinator tray icon with GitHub operational tooltip](docs/images/tray-tooltip.png)
+
+Right-click the icon for component statuses and actions:
+
+![Tray menu showing GitHub component statuses and actions](docs/images/tray-menu.png)
+
+Choose which components to monitor and configure notifications and startup:
+
+![Statusinator settings showing component and behavior options](docs/images/settings.png)
+
 ## Run
 
 Open `Statusinator\Statusinator.csproj` in Visual Studio or run:
