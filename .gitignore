@@ -1,0 +1,7 @@
+.azure/
+.vs/
+**/bin/
+**/obj/
+artifacts/
+*.user
+*.suo

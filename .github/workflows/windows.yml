@@ -1,0 +1,36 @@
+name: Build and package Windows app
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run tests
+        run: dotnet run --project .\Statusinator.Tests\Statusinator.Tests.csproj -c Release
+
+      - name: Publish self-contained Windows app
+        run: dotnet publish .\Statusinator\Statusinator.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\artifacts\statusinator-win-x64
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: statusinator-win-x64
+          path: artifacts\statusinator-win-x64\
+          if-no-files-found: error
